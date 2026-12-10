@@ -3,6 +3,7 @@
 // components according to the Material 3 design spec.
 // Learn more about theming and how to use it for your application's
 // custom components at https://material.angular.dev/guide/theming
+@use 'sass:list';
 @use '@angular/material' as mat;
 
 html {
@@ -77,6 +78,12 @@ body {
   --mat-button-protected-container-shape: 0.5rem;
   --mat-button-filled-container-shape: 0.5rem;
   --mat-button-tonal-container-shape: 0.5rem;
+
+  --mat-select-panel-background-color: var(--color-surface);
+  --mat-table-background-color: var(--color-surface);
+  --mat-paginator-container-background-color: var(--color-surface);
+
+  --mat-table-row-item-outline-color: var(--color-border);
 }
 
 .snackbar-success,
@@ -140,11 +147,11 @@ $button-sizes: (
 @each $name, $size in $button-sizes {
   .btn-#{$name} {
     @each $variant in text, outlined, protected, filled, tonal {
-      --mat-button-#{$variant}-container-height: #{nth($size, 1)};
-      --mat-button-#{$variant}-horizontal-padding: #{nth($size, 2)};
-      --mat-button-#{$variant}-label-text-size: #{nth($size, 3)};
-      --mat-button-#{$variant}-icon-spacing: #{nth($size, 4)};
-      --mat-button-#{$variant}-icon-offset: #{nth($size, 5)};
+      --mat-button-#{$variant}-container-height: #{list.nth($size, 1)};
+      --mat-button-#{$variant}-horizontal-padding: #{list.nth($size, 2)};
+      --mat-button-#{$variant}-label-text-size: #{list.nth($size, 3)};
+      --mat-button-#{$variant}-icon-spacing: #{list.nth($size, 4)};
+      --mat-button-#{$variant}-icon-offset: #{list.nth($size, 5)};
     }
   }
 }
@@ -173,12 +180,12 @@ $field-sizes: (
 
 @each $name, $size in $field-sizes {
   .field-#{$name} {
-    --mat-form-field-container-height: #{nth($size, 1)};
-    --mat-form-field-container-vertical-padding: #{nth($size, 2)};
-    --mat-form-field-container-text-size: #{nth($size, 3)};
-    --mat-form-field-outlined-label-text-size: #{nth($size, 3)};
-    --mat-form-field-outlined-label-text-populated-size: #{nth($size, 4)};
-    --mat-form-field-filled-label-text-size: #{nth($size, 3)};
-    --mat-select-trigger-text-size: #{nth($size, 3)};
+    --mat-form-field-container-height: #{list.nth($size, 1)};
+    --mat-form-field-container-vertical-padding: #{list.nth($size, 2)};
+    --mat-form-field-container-text-size: #{list.nth($size, 3)};
+    --mat-form-field-outlined-label-text-size: #{list.nth($size, 3)};
+    --mat-form-field-outlined-label-text-populated-size: #{list.nth($size, 4)};
+    --mat-form-field-filled-label-text-size: #{list.nth($size, 3)};
+    --mat-select-trigger-text-size: #{list.nth($size, 3)};
   }
 }
