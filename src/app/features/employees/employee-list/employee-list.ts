@@ -69,6 +69,18 @@ export class EmployeeList {
       return employee[column as keyof Employee] ?? '';
     };
 
+    this.dataSource.filterPredicate = (employee, filter) => {
+      const { name, group, status } = JSON.parse(filter);
+      const matchName =
+        !name ||
+        `${employee.firstName} ${employee.lastName} ${employee.username}`
+          .toLowerCase()
+          .includes(name);
+      return (
+        matchName && (!group || employee.group === group) && (!status || employee.status === status)
+      );
+    };
+
     effect(() => {
       this.dataSource.data = this.employeeService.employees();
     });
@@ -77,6 +89,7 @@ export class EmployeeList {
   ngAfterViewInit(): void {
     this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
+    this.applyFilters();
 
     const page = Number(this.initialQuery.get('page') ?? 0);
     if (Number.isInteger(page) && page > 0) {
@@ -98,6 +111,7 @@ export class EmployeeList {
   }
 
   protected onSearch() {
+    this.applyFilters();
     this.dataSource.paginator?.firstPage();
     this.updateQueryParams();
   }
@@ -127,6 +141,15 @@ export class EmployeeList {
         direction: sort?.direction || null,
       },
       replaceUrl: true,
+    });
+  }
+
+  private applyFilters(): void {
+    const { name, group, status } = this.filterForm.getRawValue();
+    this.dataSource.filter = JSON.stringify({
+      name: name.trim().toLowerCase(),
+      group,
+      status,
     });
   }
 }

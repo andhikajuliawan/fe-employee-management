@@ -94,4 +94,10 @@ section {
     border-top-right-radius: 0.5rem;
     border-bottom-right-radius: 0.5rem;
   }
+
+  .no-data-cell {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--color-muted);
+  }
 }
