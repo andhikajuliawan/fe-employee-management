@@ -8,7 +8,9 @@ import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSortModule } from '@angular/material/sort';
 import { MatTableModule } from '@angular/material/table';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { EmployeeStatus } from '../employee.model';
+import { EmployeeService } from '../employee.service';
 
 @Component({
   imports: [
@@ -29,20 +31,31 @@ import { RouterLink } from '@angular/router';
 })
 export class EmployeeList {
   private readonly formBuilder = inject(NonNullableFormBuilder);
+  private readonly employeeService = inject(EmployeeService);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
   protected readonly showFilter = signal(true);
 
   protected readonly filterForm = this.formBuilder.group({
-    nama: '',
+    name: '',
     group: '',
     status: '',
   });
 
-  protected readonly groups = [];
-  protected readonly statuses = [];
+  protected readonly groups = this.employeeService.getEmployeeGroups();
+  protected readonly statuses: EmployeeStatus[] = ['Active', 'Inactive'];
 
   protected onSearch() {
-    const { nama, group, status } = this.filterForm.getRawValue();
-    console.log(nama, group, status);
+    const { name, group, status } = this.filterForm.getRawValue();
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: {
+        name: name || null,
+        group: group || null,
+        status: status || null,
+      },
+      replaceUrl: true,
+    });
   }
 }

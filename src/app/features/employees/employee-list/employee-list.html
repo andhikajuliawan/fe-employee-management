@@ -25,7 +25,7 @@
           <input
             matInput
             id="filter-nama"
-            formControlName="nama"
+            formControlName="name"
             placeholder="Cari nama karyawan"
           />
         </mat-form-field>
@@ -54,13 +54,7 @@
           </mat-select>
         </mat-form-field>
       </div>
-      <button
-        mat-flat-button
-        aria-label="Cari"
-        class="btn-sm"
-        type="submit"
-        (click)="showFilter.set(!showFilter())"
-      >
+      <button mat-flat-button aria-label="Cari" class="btn-sm">
         <mat-icon>search</mat-icon> Cari
       </button>
     </form>
