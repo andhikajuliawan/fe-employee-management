@@ -1,20 +1,20 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, effect, inject, signal, ViewChild } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatSelectModule } from '@angular/material/select';
-import { MatSortModule } from '@angular/material/sort';
-import { MatTableModule } from '@angular/material/table';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { EmployeeStatus } from '../employee.model';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Employee, EmployeeStatus } from '../employee.model';
 import { EmployeeService } from '../employee.service';
+import { CurrencyPipe } from '@angular/common';
 
 @Component({
   imports: [
-    RouterLink,
+    CurrencyPipe,
     ReactiveFormsModule,
     MatButtonModule,
     MatFormFieldModule,
@@ -22,7 +22,6 @@ import { EmployeeService } from '../employee.service';
     MatInputModule,
     MatPaginatorModule,
     MatSelectModule,
-    MatSortModule,
     MatTableModule,
   ],
   selector: 'app-employee-list',
@@ -34,26 +33,72 @@ export class EmployeeList {
   private readonly employeeService = inject(EmployeeService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
-
+  private readonly initialQuery = this.route.snapshot.queryParamMap;
   protected readonly showFilter = signal(true);
+  protected readonly dataSource = new MatTableDataSource<Employee>();
+
+  @ViewChild(MatPaginator) private paginator!: MatPaginator;
 
   protected readonly filterForm = this.formBuilder.group({
-    name: '',
-    group: '',
-    status: '',
+    name: this.initialQuery.get('name') ?? '',
+    group: this.initialQuery.get('group') ?? '',
+    status: this.initialQuery.get('status') ?? '',
   });
 
   protected readonly groups = this.employeeService.getEmployeeGroups();
   protected readonly statuses: EmployeeStatus[] = ['Active', 'Inactive'];
+  protected readonly displayedColumns = [
+    'username',
+    'name',
+    'email',
+    'group',
+    'status',
+    'salary',
+    'actions',
+  ];
+  protected readonly pageSizeOptions = [5, 10, 25, 50, 100];
+
+  constructor() {
+    effect(() => {
+      this.dataSource.data = this.employeeService.employees();
+    });
+  }
+
+  ngAfterViewInit(): void {
+    this.dataSource.paginator = this.paginator;
+
+    const page = Number(this.initialQuery.get('page') ?? 0);
+    if (Number.isInteger(page) && page > 0) {
+      this.paginator.pageIndex = page;
+    }
+
+    const size = Number(this.initialQuery.get('size') ?? 10);
+    if (size > 0) {
+      this.paginator.pageSize = size;
+    }
+  }
 
   protected onSearch() {
+    this.dataSource.paginator?.firstPage();
+    this.updateQueryParams();
+  }
+
+  protected onPageChange() {
+    this.updateQueryParams();
+  }
+
+  protected updateQueryParams() {
+    const paginator = this.dataSource.paginator;
     const { name, group, status } = this.filterForm.getRawValue();
+
     this.router.navigate([], {
       relativeTo: this.route,
       queryParams: {
         name: name || null,
         group: group || null,
         status: status || null,
+        page: this.paginator?.pageIndex || null,
+        size: paginator && paginator.pageSize !== 10 ? paginator.pageSize : null,
       },
       replaceUrl: true,
     });

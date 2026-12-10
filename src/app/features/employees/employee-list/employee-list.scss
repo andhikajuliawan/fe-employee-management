@@ -1,5 +1,16 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
 section {
   padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
 }
 
 .page-header {
@@ -51,5 +62,31 @@ section {
     margin-top: 4px;
     padding-left: 1.2rem;
     padding-right: 1.2rem;
+  }
+}
+
+.table-wrapper {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  margin-top: 1rem;
+
+  table {
+    border-collapse: collapse;
+
+    th.mat-mdc-header-cell {
+      border-radius: 0.5rem;
+    }
+    td.mat-mdc-cell {
+      border-bottom: 1px solid var(--color-border);
+    }
+  }
+
+  th.mat-mdc-header-cell {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--color-page-bg);
+    border-bottom: none;
   }
 }
