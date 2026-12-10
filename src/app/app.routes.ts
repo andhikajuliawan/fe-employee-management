@@ -1,3 +1,24 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './features/auth/auth.guard';
+import { Layout } from './layout/layout';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  {
+    path: 'login',
+    loadComponent: () => import('./features/auth/login/login').then((m) => m.Login),
+  },
+  {
+    path: '',
+    component: Layout,
+    canActivate: [authGuard],
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'employees' },
+      {
+        path: 'employees',
+        loadComponent: () =>
+          import('./features/employee/employee-list/employee-list').then((m) => m.EmployeeList),
+      },
+    ],
+  },
+  { path: '**', redirectTo: '' },
+];
