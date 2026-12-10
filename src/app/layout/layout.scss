@@ -1,0 +1,146 @@
+.layout {
+  display: flex;
+  height: 100vh;
+  background-color: var(--color-page-bg);
+}
+
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  padding: 1rem 0.5rem;
+  background: var(--mat-sys-surface);
+  transition: width 0.2s;
+
+  &.close {
+    width: 72px;
+
+    .sidebar-header {
+      justify-content: center;
+    }
+
+    nav a {
+      justify-content: center;
+      padding-inline: 0;
+    }
+  }
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 0.25rem 1rem;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: var(--mat-sys-corner-full);
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--color-background);
+    }
+  }
+}
+
+.brand {
+  font-weight: 700;
+  color: var(--color-heading);
+  white-space: nowrap;
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--mat-sys-corner-medium);
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 500;
+  white-space: nowrap;
+
+  &:hover {
+    background: var(--color-background);
+  }
+
+  &.active {
+    background: var(--color-active-bg);
+    color: var(--color-active-text);
+  }
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem;
+  margin: 1rem;
+  background-color: var(--color-surface);
+  border: 0.1rem solid var(--color-border);
+  border-radius: 0.5rem;
+}
+
+.backdrop,
+.mobile-toggle {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 20;
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition:
+      transform 0.2s,
+      visibility 0.2s;
+
+    &:not(.close) {
+      visibility: visible;
+      transform: translateX(0);
+    }
+
+    &.close {
+      width: 240px;
+    }
+  }
+
+  .backdrop.show {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    background: var(--color-overlay);
+  }
+
+  .mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 25;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--mat-sys-corner-full);
+    background: var(--color-surface);
+    cursor: pointer;
+
+    &.hide {
+      display: none;
+    }
+  }
+
+  .content {
+    margin: 3.75rem 1rem 1rem;
+  }
+}
