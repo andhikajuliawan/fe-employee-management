@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -25,6 +26,7 @@ export class Login {
   private readonly formBuilder = inject(NonNullableFormBuilder);
   private readonly authService = inject(AuthService);
   private readonly snackBarService = inject(SnackbarService);
+  private readonly router = inject(Router);
 
   protected readonly hidePassword = signal(true);
 
@@ -41,7 +43,7 @@ export class Login {
 
     const { username, password } = this.form.getRawValue();
     if (this.authService.login(username, password)) {
-      this.snackBarService.success('Berhasil Login', '');
+      this.router.navigateByUrl('/employees');
     } else {
       this.snackBarService.error('Gagal Login', 'Username atau Password salah');
     }
