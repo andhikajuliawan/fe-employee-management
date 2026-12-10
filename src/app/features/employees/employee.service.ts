@@ -20,6 +20,10 @@ export class EmployeeService {
     return this.employeeList().find((employee) => employee.id === id);
   }
 
+  deleteEmployee(id: string): void {
+    this.employeeList.update((list) => list.filter((employee) => employee.id !== id));
+  }
+
   isUsernameTaken(username: string, excludeId?: string): boolean {
     const normalized = username.trim().toLowerCase();
     return this.employeeList().some(

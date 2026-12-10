@@ -124,7 +124,12 @@
           >
             <mat-icon>edit</mat-icon>
           </button>
-          <button mat-icon-button type="button" aria-label="Hapus">
+          <button
+            mat-icon-button
+            type="button"
+            aria-label="Hapus"
+            (click)="$event.stopPropagation(); onDelete(employee)"
+          >
             <mat-icon>delete</mat-icon>
           </button>
         </td>

@@ -11,7 +11,10 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Employee, EmployeeStatus } from '../employee.model';
 import { EmployeeService } from '../employee.service';
 import { CurrencyPipe } from '@angular/common';
+import { MatDialog } from '@angular/material/dialog';
 import { MatSort, MatSortHeader } from '@angular/material/sort';
+import { ConfirmDialog } from '../../../shared/confirm-dialog/confirm-dialog';
+import { SnackbarService } from '../../../shared/snackbar/snackbar.service';
 
 @Component({
   imports: [
@@ -35,6 +38,8 @@ import { MatSort, MatSortHeader } from '@angular/material/sort';
 export class EmployeeList {
   private readonly formBuilder = inject(NonNullableFormBuilder);
   private readonly employeeService = inject(EmployeeService);
+  private readonly snackBarService = inject(SnackbarService);
+  private readonly dialog = inject(MatDialog);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly initialQuery = this.route.snapshot.queryParamMap;
@@ -164,5 +169,26 @@ export class EmployeeList {
     this.router.navigate(['/employee', id, 'edit'], {
       state: { listUrl: this.router.url },
     });
+  }
+
+  protected onDelete(employee: Employee) {
+    this.dialog
+      .open(ConfirmDialog, {
+        width: '360px',
+        data: {
+          title: 'Hapus Karyawan',
+          message: `Yakin ingin menghapus ${employee.firstName} ${employee.lastName}? Tindakan ini tidak bisa dibatalkan.`,
+          confirmLabel: 'Hapus',
+        },
+      })
+      .afterClosed()
+      .subscribe((confirmed) => {
+        if (!confirmed) {
+          return;
+        }
+
+        this.employeeService.deleteEmployee(employee.id);
+        this.snackBarService.success('Berhasil', 'Karyawan berhasil dihapus');
+      });
   }
 }
