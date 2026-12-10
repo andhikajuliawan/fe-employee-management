@@ -144,12 +144,18 @@ export class EmployeeList {
     });
   }
 
-  private applyFilters(): void {
+  private applyFilters() {
     const { name, group, status } = this.filterForm.getRawValue();
     this.dataSource.filter = JSON.stringify({
       name: name.trim().toLowerCase(),
       group,
       status,
+    });
+  }
+
+  private openDetail(id: string) {
+    this.router.navigate(['/employees', id], {
+      state: { listUrl: this.router.url },
     });
   }
 }

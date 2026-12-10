@@ -15,4 +15,8 @@ export class EmployeeService {
   getEmployeeGroups(): string[] {
     return this.employeeGroups();
   }
+
+  getEmployeeById(id: string): Employee | undefined {
+    return this.employeeList().find((employee) => employee.id === id);
+  }
 }
