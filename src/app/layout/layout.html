@@ -23,6 +23,14 @@
         }
       </a>
     </nav>
+    <div class="sidebar-footer">
+      <button type="button" (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        @if (!collapsed()) {
+          <span>Logout</span>
+        }
+      </button>
+    </div>
   </aside>
   <button class="mobile-toggle" type="button" (click)="toggle()" aria-label="Toggle sidebar" [class.hide]="!collapsed()">
     <mat-icon>menu</mat-icon>

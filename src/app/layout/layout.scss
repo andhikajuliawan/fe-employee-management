@@ -7,6 +7,8 @@
 .sidebar {
   width: 240px;
   flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
   padding: 1rem 0.5rem;
   background: var(--mat-sys-surface);
   transition: width 0.2s;
@@ -18,7 +20,8 @@
       justify-content: center;
     }
 
-    nav a {
+    nav a,
+    .sidebar-footer button {
       justify-content: center;
       padding-inline: 0;
     }
@@ -55,7 +58,8 @@
   white-space: nowrap;
 }
 
-nav a {
+nav a,
+.sidebar-footer button {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -69,10 +73,25 @@ nav a {
   &:hover {
     background: var(--color-background);
   }
+}
 
-  &.active {
-    background: var(--color-active-bg);
-    color: var(--color-active-text);
+nav a.active {
+  background: var(--color-active-bg);
+  color: var(--color-active-text);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+
+  button {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
   }
 }
 

@@ -1,6 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { AuthService } from '../features/auth/auth.service';
 
 @Component({
   selector: 'app-layout',
@@ -9,6 +10,8 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
   styleUrl: './layout.scss',
 })
 export class Layout {
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
   private readonly mobileQuery = window.matchMedia('(max-width: 768px)');
   protected collapsed = signal(this.mobileQuery.matches);
 
@@ -20,5 +23,10 @@ export class Layout {
     if (this.mobileQuery.matches) {
       this.collapsed.set(true);
     }
+  }
+
+  protected logout() {
+    this.authService.logout();
+    this.router.navigateByUrl('/login');
   }
 }

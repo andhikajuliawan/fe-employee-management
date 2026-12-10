@@ -19,4 +19,9 @@ export class AuthService {
     this.loggedIn.set(result);
     return result;
   }
+
+  logout(): void {
+    deleteCookie('isLoggedIn');
+    this.loggedIn.set(false);
+  }
 }
