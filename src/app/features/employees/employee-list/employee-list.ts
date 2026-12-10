@@ -11,6 +11,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Employee, EmployeeStatus } from '../employee.model';
 import { EmployeeService } from '../employee.service';
 import { CurrencyPipe } from '@angular/common';
+import { MatSort, MatSortHeader } from '@angular/material/sort';
 
 @Component({
   imports: [
@@ -23,6 +24,8 @@ import { CurrencyPipe } from '@angular/common';
     MatPaginatorModule,
     MatSelectModule,
     MatTableModule,
+    MatSortHeader,
+    MatSort,
   ],
   selector: 'app-employee-list',
   styleUrl: './employee-list.scss',
@@ -38,6 +41,7 @@ export class EmployeeList {
   protected readonly dataSource = new MatTableDataSource<Employee>();
 
   @ViewChild(MatPaginator) private paginator!: MatPaginator;
+  @ViewChild(MatSort) private sort!: MatSort;
 
   protected readonly filterForm = this.formBuilder.group({
     name: this.initialQuery.get('name') ?? '',
@@ -59,6 +63,12 @@ export class EmployeeList {
   protected readonly pageSizeOptions = [5, 10, 25, 50, 100];
 
   constructor() {
+    this.dataSource.sortingDataAccessor = (employee, column) => {
+      if (column === 'salary') return employee.basicSalary;
+      if (column === 'name') return `${employee.firstName} ${employee.lastName}`;
+      return employee[column as keyof Employee] ?? '';
+    };
+
     effect(() => {
       this.dataSource.data = this.employeeService.employees();
     });
@@ -66,6 +76,7 @@ export class EmployeeList {
 
   ngAfterViewInit(): void {
     this.dataSource.paginator = this.paginator;
+    this.dataSource.sort = this.sort;
 
     const page = Number(this.initialQuery.get('page') ?? 0);
     if (Number.isInteger(page) && page > 0) {
@@ -75,6 +86,14 @@ export class EmployeeList {
     const size = Number(this.initialQuery.get('size') ?? 10);
     if (size > 0) {
       this.paginator.pageSize = size;
+    }
+
+    const active = this.initialQuery.get('sort');
+    const direction = this.initialQuery.get('direction') as 'asc' | 'desc';
+    if (active && (direction === 'asc' || direction === 'desc')) {
+      this.sort.active = active;
+      this.sort.direction = direction;
+      this.sort.sortChange.emit({ active, direction });
     }
   }
 
@@ -87,8 +106,13 @@ export class EmployeeList {
     this.updateQueryParams();
   }
 
+  protected onSortChange() {
+    this.updateQueryParams();
+  }
+
   protected updateQueryParams() {
     const paginator = this.dataSource.paginator;
+    const sort = this.dataSource.sort;
     const { name, group, status } = this.filterForm.getRawValue();
 
     this.router.navigate([], {
@@ -99,6 +123,8 @@ export class EmployeeList {
         status: status || null,
         page: this.paginator?.pageIndex || null,
         size: paginator && paginator.pageSize !== 10 ? paginator.pageSize : null,
+        sort: sort?.active || null,
+        direction: sort?.direction || null,
       },
       replaceUrl: true,
     });
