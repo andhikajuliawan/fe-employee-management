@@ -1,1 +1,68 @@
-<p>employee-list</p>
+<section class="employee-list">
+  <header class="page-header">
+    <div>
+      <h2>Data Karyawan</h2>
+      <p class="subtitle">Kelola data karyawan perusahaan</p>
+    </div>
+  </header>
+
+  <div class="filters">
+    <h3>Semua Karyawan</h3>
+    <button
+      mat-stroked-button
+      aria-label="Filter"
+      class="btn-sm"
+      (click)="showFilter.set(!showFilter())"
+    >
+      <mat-icon>filter_list</mat-icon> Filter
+    </button>
+  </div>
+  @if (showFilter()) {
+    <form class="collapsed-filters" [formGroup]="filterForm" (ngSubmit)="onSearch()">
+      <div class="field-group">
+        <label for="filter-nama">Nama</label>
+        <mat-form-field appearance="outline" class="field-sm">
+          <input
+            matInput
+            id="filter-nama"
+            formControlName="nama"
+            placeholder="Cari nama karyawan"
+          />
+        </mat-form-field>
+      </div>
+
+      <div class="field-group">
+        <label id="filter-group-label">Group</label>
+        <mat-form-field appearance="outline" class="field-sm">
+          <mat-select formControlName="group" aria-labelledby="filter-group-label">
+            <mat-option value="">Semua</mat-option>
+            @for (group of groups; track group) {
+              <mat-option [value]="group">{{ group }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="field-group">
+        <label id="filter-status-label">Status</label>
+        <mat-form-field appearance="outline" class="field-sm">
+          <mat-select formControlName="status" aria-labelledby="filter-status-label">
+            <mat-option value="">Semua</mat-option>
+            @for (status of statuses; track status) {
+              <mat-option [value]="status">{{ status }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <button
+        mat-flat-button
+        aria-label="Cari"
+        class="btn-sm"
+        type="submit"
+        (click)="showFilter.set(!showFilter())"
+      >
+        <mat-icon>search</mat-icon> Cari
+      </button>
+    </form>
+  }
+</section>

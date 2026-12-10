@@ -1,0 +1,55 @@
+section {
+  padding: 0.5rem;
+}
+
+.page-header {
+  h2 {
+    margin: 0;
+  }
+  p {
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+  }
+}
+.filters {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  button {
+    color: var(--color-heading);
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+  }
+}
+
+.collapsed-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  padding: 1rem;
+  border: 0.1rem solid var(--color-border);
+  border-radius: 0.5rem;
+  box-shadow: var(--default-box-shadow);
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    flex: 1 1 180px;
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--color-text);
+    }
+  }
+
+  button {
+    margin-top: 4px;
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+  }
+}
