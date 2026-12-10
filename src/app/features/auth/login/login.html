@@ -12,7 +12,7 @@
         <form [formGroup]="form" (ngSubmit)="onSubmit()">
           <mat-form-field appearance="outline" floatLabel="always" hideRequiredMarker>
             <mat-label>Username</mat-label>
-            <mat-icon matPrefix>person_outline</mat-icon>
+            <mat-icon matPrefix>person</mat-icon>
             <input
               matInput
               formControlName="username"
@@ -25,7 +25,7 @@
           </mat-form-field>
           <mat-form-field appearance="outline" floatLabel="always" hideRequiredMarker>
             <mat-label>Password</mat-label>
-            <mat-icon matPrefix>lock_outline</mat-icon>
+            <mat-icon matPrefix>lock</mat-icon>
             <input
               matInput
               [type]="hidePassword() ? 'password' : 'text'"
