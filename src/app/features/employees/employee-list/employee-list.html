@@ -8,14 +8,19 @@
 
   <div class="filters">
     <h3>Semua Karyawan</h3>
-    <button
-      mat-stroked-button
-      aria-label="Filter"
-      class="btn-sm"
-      (click)="showFilter.set(!showFilter())"
-    >
-      <mat-icon>filter_list</mat-icon> Filter
-    </button>
+    <div class="filter-actions">
+      <button
+        mat-stroked-button
+        aria-label="Filter"
+        class="btn-sm filter-btn"
+        (click)="showFilter.set(!showFilter())"
+      >
+        <mat-icon>filter_list</mat-icon> Filter
+      </button>
+      <button mat-flat-button class="btn-sm" routerLink="/employee/add">
+        <mat-icon>add</mat-icon> Tambah
+      </button>
+    </div>
   </div>
   @if (showFilter()) {
     <form class="collapsed-filters" [formGroup]="filterForm" (ngSubmit)="onSearch()">
@@ -111,7 +116,12 @@
           >
             <mat-icon>visibility</mat-icon>
           </button>
-          <button mat-icon-button type="button" aria-label="Edit">
+          <button
+            mat-icon-button
+            type="button"
+            aria-label="Edit"
+            (click)="$event.stopPropagation(); onEdit(employee.id)"
+          >
             <mat-icon>edit</mat-icon>
           </button>
           <button mat-icon-button type="button" aria-label="Hapus">

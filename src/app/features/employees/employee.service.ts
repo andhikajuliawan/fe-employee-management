@@ -19,4 +19,31 @@ export class EmployeeService {
   getEmployeeById(id: string): Employee | undefined {
     return this.employeeList().find((employee) => employee.id === id);
   }
+
+  isUsernameTaken(username: string, excludeId?: string): boolean {
+    const normalized = username.trim().toLowerCase();
+    return this.employeeList().some(
+      (employee) => employee.username.toLowerCase() === normalized && employee.id !== excludeId,
+    );
+  }
+
+  addEmployee(data: Omit<Employee, 'id'>): boolean {
+    if (this.isUsernameTaken(data.username)) {
+      return false;
+    }
+
+    this.employeeList.update((list) => [{ ...data, id: crypto.randomUUID() }, ...list]);
+    return true;
+  }
+
+  updateEmployee(id: string, data: Omit<Employee, 'id'>): boolean {
+    if (this.isUsernameTaken(data.username, id)) {
+      return false;
+    }
+
+    this.employeeList.update((list) =>
+      list.map((employee) => (employee.id === id ? { ...data, id } : employee)),
+    );
+    return true;
+  }
 }

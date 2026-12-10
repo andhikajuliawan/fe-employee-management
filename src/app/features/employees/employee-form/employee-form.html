@@ -1,0 +1,172 @@
+<section class="employee-form-page">
+  <header class="page-header">
+    <h1>{{ isEdit ? 'Edit Karyawan' : 'Tambah Karyawan' }}</h1>
+  </header>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="field-group">
+      <label for="emp-username">Username</label>
+      <mat-form-field appearance="outline" class="field-sm">
+        <input
+          matInput
+          id="emp-username"
+          formControlName="username"
+          placeholder="Masukkan username"
+        />
+        @if (form.controls.username.hasError('required')) {
+          <mat-error>Username wajib diisi</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="field-group">
+      <label for="emp-first-name">First Name</label>
+      <mat-form-field appearance="outline" class="field-sm">
+        <input
+          matInput
+          id="emp-first-name"
+          formControlName="firstName"
+          placeholder="Masukkan nama depan"
+        />
+        @if (form.controls.firstName.hasError('required')) {
+          <mat-error>Nama depan wajib diisi</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="field-group">
+      <label for="emp-last-name">Last Name</label>
+      <mat-form-field appearance="outline" class="field-sm">
+        <input
+          matInput
+          id="emp-last-name"
+          formControlName="lastName"
+          placeholder="Masukkan nama belakang"
+        />
+        @if (form.controls.lastName.hasError('required')) {
+          <mat-error>Nama belakang wajib diisi</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="field-group">
+      <label for="emp-email">Email</label>
+      <mat-form-field appearance="outline" class="field-sm">
+        <input
+          matInput
+          id="emp-email"
+          type="email"
+          formControlName="email"
+          placeholder="nama@email.com"
+        />
+        @if (form.controls.email.hasError('required')) {
+          <mat-error>Email wajib diisi</mat-error>
+        } @else if (form.controls.email.hasError('email')) {
+          <mat-error>Format email tidak valid</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="field-group">
+      <label for="emp-birth-date">Tanggal Lahir</label>
+      <mat-form-field appearance="outline" class="field-sm">
+        <input
+          matInput
+          id="emp-birth-date"
+          [matDatepicker]="birthPicker"
+          [max]="today"
+          formControlName="birthDate"
+          placeholder="Pilih tanggal"
+        />
+        <mat-datepicker-toggle matIconSuffix [for]="birthPicker" />
+        <mat-datepicker #birthPicker />
+        @if (form.controls.birthDate.hasError('required')) {
+          <mat-error>Tanggal lahir wajib diisi</mat-error>
+        } @else if (form.controls.birthDate.hasError('matDatepickerMax')) {
+          <mat-error>Tanggal tidak boleh melebihi hari ini</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="field-group">
+      <label for="emp-basic-salary">Basic Salary</label>
+      <mat-form-field appearance="outline" class="field-sm">
+        <input
+          matInput
+          id="emp-basic-salary"
+          type="number"
+          formControlName="basicSalary"
+          placeholder="Contoh: 7500000"
+        />
+        @if (form.controls.basicSalary.hasError('required')) {
+          <mat-error>Basic salary wajib diisi</mat-error>
+        } @else if (form.controls.basicSalary.hasError('min')) {
+          <mat-error>Basic salary tidak boleh negatif</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="field-group">
+      <label id="emp-status-label">Status</label>
+      <mat-form-field appearance="outline" class="field-sm">
+        <mat-select
+          formControlName="status"
+          placeholder="Pilih status"
+          aria-labelledby="emp-status-label"
+        >
+          @for (status of statuses; track status) {
+            <mat-option [value]="status">{{ status }}</mat-option>
+          }
+        </mat-select>
+        @if (form.controls.status.hasError('required')) {
+          <mat-error>Status wajib diisi</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="field-group">
+      <label for="emp-group">Group</label>
+      <mat-form-field appearance="outline" class="field-sm">
+        <input
+          matInput
+          id="emp-group"
+          formControlName="group"
+          [matAutocomplete]="groupAuto"
+          placeholder="Cari group"
+          autocomplete="off"
+        />
+        <mat-autocomplete #groupAuto="matAutocomplete">
+          @for (group of filterGroups(); track group) {
+            <mat-option [value]="group">{{ group }}</mat-option>
+          }
+        </mat-autocomplete>
+        @if (form.controls.group.hasError('required')) {
+          <mat-error>Group wajib diisi</mat-error>
+        } @else if (form.controls.group.hasError('group')) {
+          <mat-error>Pilih group dari daftar</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="field-group full-width">
+      <label for="emp-description">Description</label>
+      <mat-form-field appearance="outline" class="field-sm">
+        <textarea
+          matInput
+          id="emp-description"
+          formControlName="description"
+          rows="3"
+          placeholder="Deskripsi karyawan"
+        ></textarea>
+        @if (form.controls.description.hasError('required')) {
+          <mat-error>Description wajib diisi</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="form-actions">
+      <button mat-stroked-button type="button" (click)="onCancel()">Cancel</button>
+      <button mat-flat-button type="submit">{{ isEdit ? 'Update' : 'Save' }}</button>
+    </div>
+  </form>
+</section>

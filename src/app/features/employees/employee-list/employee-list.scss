@@ -27,10 +27,18 @@ section {
   justify-content: space-between;
   align-items: center;
 
-  button {
+  .filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    button {
+      padding-inline: 1.2rem;
+    }
+  }
+
+  .filter-btn {
     color: var(--color-heading);
-    padding-left: 1.2rem;
-    padding-right: 1.2rem;
   }
 }
 

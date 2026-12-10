@@ -7,7 +7,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatSelectModule } from '@angular/material/select';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Employee, EmployeeStatus } from '../employee.model';
 import { EmployeeService } from '../employee.service';
 import { CurrencyPipe } from '@angular/common';
@@ -17,6 +17,7 @@ import { MatSort, MatSortHeader } from '@angular/material/sort';
   imports: [
     CurrencyPipe,
     ReactiveFormsModule,
+    RouterLink,
     MatButtonModule,
     MatFormFieldModule,
     MatIconModule,
@@ -37,7 +38,7 @@ export class EmployeeList {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly initialQuery = this.route.snapshot.queryParamMap;
-  protected readonly showFilter = signal(true);
+  protected readonly showFilter = signal(false);
   protected readonly dataSource = new MatTableDataSource<Employee>();
 
   @ViewChild(MatPaginator) private paginator!: MatPaginator;
@@ -153,8 +154,14 @@ export class EmployeeList {
     });
   }
 
-  private openDetail(id: string) {
-    this.router.navigate(['/employees', id], {
+  protected openDetail(id: string) {
+    this.router.navigate(['/employee', id], {
+      state: { listUrl: this.router.url },
+    });
+  }
+
+  protected onEdit(id: string) {
+    this.router.navigate(['/employee', id, 'edit'], {
       state: { listUrl: this.router.url },
     });
   }

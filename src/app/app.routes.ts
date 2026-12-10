@@ -19,7 +19,17 @@ export const routes: Routes = [
           import('./features/employees/employee-list/employee-list').then((m) => m.EmployeeList),
       },
       {
-        path: 'employees/:id',
+        path: 'employee/add',
+        loadComponent: () =>
+          import('./features/employees/employee-form/employee-form').then((m) => m.EmployeeForm),
+      },
+      {
+        path: 'employee/:id/edit',
+        loadComponent: () =>
+          import('./features/employees/employee-form/employee-form').then((m) => m.EmployeeForm),
+      },
+      {
+        path: 'employee/:id',
         loadComponent: () =>
           import('./features/employees/employee-detail/employee-detail').then(
             (m) => m.EmployeeDetail,
