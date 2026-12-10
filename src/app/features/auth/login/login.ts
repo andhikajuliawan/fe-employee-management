@@ -6,6 +6,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { AuthService } from '../auth.service';
+import { SnackbarService } from '../../../shared/snackbar/snackbar.service';
 
 @Component({
   imports: [
@@ -23,6 +24,7 @@ import { AuthService } from '../auth.service';
 export class Login {
   private readonly formBuilder = inject(NonNullableFormBuilder);
   private readonly authService = inject(AuthService);
+  private readonly snackBarService = inject(SnackbarService);
 
   protected readonly hidePassword = signal(true);
 
@@ -38,8 +40,10 @@ export class Login {
     }
 
     const { username, password } = this.form.getRawValue();
-    if (!this.authService.login(username, password)) {
-      console.error('Username atau password salah');
+    if (this.authService.login(username, password)) {
+      this.snackBarService.success('Berhasil Login', '');
+    } else {
+      this.snackBarService.error('Gagal Login', 'Username atau Password salah');
     }
   }
 }

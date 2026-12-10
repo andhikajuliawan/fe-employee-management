@@ -50,9 +50,11 @@ body {
   --color-text: #334155;
   --color-muted: #64748b;
   --color-border: #e2e8f0;
-  --color-danger: #dc2626;
-  --color-warning: #d97706;
-  --color-warning-bg: #fef9c3;
+  --color-danger: #b91c1c;
+  --color-warning: #b45309;
+  --color-success: #15803d;
+  --color-warning-bg: #fffbeb;
+  --color-success-bg: #f0fdf4;
   --color-danger-bg: #fef2f2;
   --color-background: #e8f2fc;
 
@@ -63,6 +65,30 @@ body {
   --mat-sys-error: var(--color-danger);
 
   --mat-form-field-outlined-container-shape: 0.3rem;
+}
+
+.snackbar-success,
+.snackbar-warning,
+.snackbar-error {
+  --mat-snack-bar-container-shape: 0.5rem;
+}
+
+.snackbar-success {
+  --mat-snack-bar-container-color: var(--color-success-bg);
+  --mat-snack-bar-supporting-text-color: var(--color-success);
+  --mat-snack-bar-button-color: var(--color-success);
+}
+
+.snackbar-warning {
+  --mat-snack-bar-container-color: var(--color-warning-bg);
+  --mat-snack-bar-supporting-text-color: var(--color-warning);
+  --mat-snack-bar-button-color: var(--color-warning);
+}
+
+.snackbar-error {
+  --mat-snack-bar-container-color: var(--color-danger-bg);
+  --mat-snack-bar-supporting-text-color: var(--color-danger);
+  --mat-snack-bar-button-color: var(--color-danger);
 }
 
 h1,
