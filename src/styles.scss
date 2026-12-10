@@ -62,6 +62,7 @@ body {
   --color-active-bg: #f1f1f1;
   --color-active-text: #020202;
   --color-overlay: rgba(0, 0, 0, 0.32);
+  --default-box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
 
   --mat-sys-on-surface: var(--color-text);
   --mat-sys-on-surface-variant: var(--color-muted);
@@ -70,6 +71,12 @@ body {
   --mat-sys-error: var(--color-danger);
 
   --mat-form-field-outlined-container-shape: 0.3rem;
+
+  --mat-button-text-container-shape: 0.5rem;
+  --mat-button-outlined-container-shape: 0.5rem;
+  --mat-button-protected-container-shape: 0.5rem;
+  --mat-button-filled-container-shape: 0.5rem;
+  --mat-button-tonal-container-shape: 0.5rem;
 }
 
 .snackbar-success,
@@ -103,4 +110,75 @@ h4,
 h5,
 h6 {
   color: var(--color-heading);
+}
+
+// Size variant button: .btn-sm / .btn-md / .btn-lg
+$button-sizes: (
+  sm: (
+    42px,
+    12px,
+    0.8rem,
+    6px,
+    0px,
+  ),
+  md: (
+    40px,
+    24px,
+    0.875rem,
+    8px,
+    -8px,
+  ),
+  lg: (
+    48px,
+    32px,
+    1rem,
+    10px,
+    -8px,
+  ),
+);
+
+@each $name, $size in $button-sizes {
+  .btn-#{$name} {
+    @each $variant in text, outlined, protected, filled, tonal {
+      --mat-button-#{$variant}-container-height: #{nth($size, 1)};
+      --mat-button-#{$variant}-horizontal-padding: #{nth($size, 2)};
+      --mat-button-#{$variant}-label-text-size: #{nth($size, 3)};
+      --mat-button-#{$variant}-icon-spacing: #{nth($size, 4)};
+      --mat-button-#{$variant}-icon-offset: #{nth($size, 5)};
+    }
+  }
+}
+
+// Size variant form field: .field-sm / .field-md / .field-lg
+$field-sizes: (
+  sm: (
+    40px,
+    8px,
+    0.8rem,
+    0.7rem,
+  ),
+  md: (
+    56px,
+    16px,
+    1rem,
+    0.75rem,
+  ),
+  lg: (
+    64px,
+    20px,
+    1.2rem,
+    0.9rem,
+  ),
+);
+
+@each $name, $size in $field-sizes {
+  .field-#{$name} {
+    --mat-form-field-container-height: #{nth($size, 1)};
+    --mat-form-field-container-vertical-padding: #{nth($size, 2)};
+    --mat-form-field-container-text-size: #{nth($size, 3)};
+    --mat-form-field-outlined-label-text-size: #{nth($size, 3)};
+    --mat-form-field-outlined-label-text-populated-size: #{nth($size, 4)};
+    --mat-form-field-filled-label-text-size: #{nth($size, 3)};
+    --mat-select-trigger-text-size: #{nth($size, 3)};
+  }
 }
