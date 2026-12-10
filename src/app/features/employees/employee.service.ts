@@ -1,9 +1,16 @@
 import { Injectable, signal } from '@angular/core';
-import { EMPLOYEE_GROUPS } from './employee.mock';
+import { Employee } from './employee.model';
+import { EMPLOYEE_GROUPS, generateEmployees } from './employee.mock';
 
 @Injectable({ providedIn: 'root' })
 export class EmployeeService {
   private readonly employeeGroups = signal<string[]>([...EMPLOYEE_GROUPS]);
+  private readonly employeeList = signal(generateEmployees());
+  readonly employees = this.employeeList.asReadonly();
+
+  getEmployees(): Employee[] {
+    return this.employeeList();
+  }
 
   getEmployeeGroups(): string[] {
     return this.employeeGroups();
