@@ -5,9 +5,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-
-const DEMO_USERNAME = 'admin';
-const DEMO_PASSWORD = 'admin123';
+import { AuthService } from '../auth.service';
 
 @Component({
   imports: [
@@ -24,6 +22,7 @@ const DEMO_PASSWORD = 'admin123';
 })
 export class Login {
   private readonly formBuilder = inject(NonNullableFormBuilder);
+  private readonly authService = inject(AuthService);
 
   protected readonly hidePassword = signal(true);
 
@@ -31,4 +30,16 @@ export class Login {
     username: ['', Validators.required],
     password: ['', Validators.required],
   });
+
+  protected onSubmit(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+
+    const { username, password } = this.form.getRawValue();
+    if (!this.authService.login(username, password)) {
+      console.error('Username atau password salah');
+    }
+  }
 }

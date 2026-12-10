@@ -9,7 +9,7 @@
         <mat-card-subtitle>Masuk untuk mengelola tim dan data karyawan</mat-card-subtitle>
       </mat-card-header>
       <mat-card-content>
-        <form [formGroup]="form">
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
           <mat-form-field appearance="outline" floatLabel="always" hideRequiredMarker>
             <mat-label>Username</mat-label>
             <mat-icon matPrefix>person_outline</mat-icon>
