@@ -1,0 +1,154 @@
+<section class="employee-list">
+  <header class="page-header">
+    <div>
+      <h2>Data Karyawan</h2>
+      <p class="subtitle">Kelola data karyawan perusahaan</p>
+    </div>
+  </header>
+
+  <div class="filters">
+    <h3>Semua Karyawan</h3>
+    <div class="filter-actions">
+      <button
+        mat-stroked-button
+        aria-label="Filter"
+        class="btn-sm filter-btn"
+        (click)="showFilter.set(!showFilter())"
+      >
+        <mat-icon>filter_list</mat-icon> Filter
+      </button>
+      <button mat-flat-button class="btn-sm" routerLink="/employee/add">
+        <mat-icon>add</mat-icon> Tambah
+      </button>
+    </div>
+  </div>
+  @if (showFilter()) {
+    <form class="collapsed-filters" [formGroup]="filterForm" (ngSubmit)="onSearch()">
+      <div class="field-group">
+        <label for="filter-nama">Nama</label>
+        <mat-form-field appearance="outline" class="field-sm">
+          <input
+            matInput
+            id="filter-nama"
+            formControlName="name"
+            placeholder="Cari nama karyawan"
+          />
+        </mat-form-field>
+      </div>
+
+      <div class="field-group">
+        <label id="filter-group-label">Group</label>
+        <mat-form-field appearance="outline" class="field-sm">
+          <mat-select formControlName="group" aria-labelledby="filter-group-label">
+            <mat-option value="">Semua</mat-option>
+            @for (group of groups; track group) {
+              <mat-option [value]="group">{{ group }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="field-group">
+        <label id="filter-status-label">Status</label>
+        <mat-form-field appearance="outline" class="field-sm">
+          <mat-select formControlName="status" aria-labelledby="filter-status-label">
+            <mat-option value="">Semua</mat-option>
+            @for (status of statuses; track status) {
+              <mat-option [value]="status">{{ status }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <button mat-flat-button aria-label="Cari" class="btn-sm">
+        <mat-icon>search</mat-icon> Cari
+      </button>
+    </form>
+  }
+
+  <div class="table-wrapper">
+    <table mat-table [dataSource]="dataSource" matSort (matSortChange)="onSortChange()">
+      <ng-container matColumnDef="username">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Username</th>
+        <td mat-cell *matCellDef="let employee">{{ employee.username }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Nama</th>
+        <td mat-cell *matCellDef="let employee">
+          {{ employee.firstName }} {{ employee.lastName }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th>
+        <td mat-cell *matCellDef="let employee">{{ employee.email }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="group">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Group</th>
+        <td mat-cell *matCellDef="let employee">{{ employee.group }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
+        <td mat-cell *matCellDef="let employee">
+          <span>
+            {{ employee.status }}
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="salary">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Gaji</th>
+        <td mat-cell *matCellDef="let employee">
+          {{ employee.basicSalary | currency: 'IDR' : 'symbol' : '1.0-0' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Aksi</th>
+        <td mat-cell *matCellDef="let employee">
+          <button
+            mat-icon-button
+            type="button"
+            aria-label="Detail"
+            (click)="$event.stopPropagation(); openDetail(employee.id)"
+          >
+            <mat-icon>visibility</mat-icon>
+          </button>
+          <button
+            mat-icon-button
+            type="button"
+            aria-label="Edit"
+            (click)="$event.stopPropagation(); onEdit(employee.id)"
+          >
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button
+            mat-icon-button
+            type="button"
+            aria-label="Hapus"
+            (click)="$event.stopPropagation(); onDelete(employee)"
+          >
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      <tr *matNoDataRow>
+        <td [attr.colspan]="displayedColumns.length" class="no-data-cell">
+          Tidak ada karyawan yang cocok dengan pencarian.
+        </td>
+      </tr>
+    </table>
+  </div>
+  <mat-paginator
+    [pageSizeOptions]="pageSizeOptions"
+    [pageSize]="10"
+    (page)="onPageChange()"
+    showFirstLastButtons
+    aria-label="Pilih halaman"
+  />
+</section>

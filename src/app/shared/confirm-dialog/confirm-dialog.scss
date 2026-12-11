@@ -1,0 +1,12 @@
+mat-dialog-content {
+  margin-bottom: 1rem;
+}
+
+.cancel-btn {
+  --mat-button-outlined-label-text-color: var(--color-active-text);
+}
+
+[mat-dialog-title] {
+  --mat-dialog-subhead-size: 1rem;
+  --mat-dialog-subhead-weight: 600;
+}

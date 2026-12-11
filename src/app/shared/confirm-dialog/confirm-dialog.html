@@ -1,0 +1,10 @@
+<h3 mat-dialog-title>{{ data.title }}</h3>
+<mat-dialog-content>{{ data.message }}</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-stroked-button type="button" class="cancel-btn" (click)="dialogRef.close(false)">
+    Batal
+  </button>
+  <button mat-flat-button type="button" (click)="dialogRef.close(true)">
+    {{ data.confirmLabel ?? 'Hapus' }}
+  </button>
+</mat-dialog-actions>

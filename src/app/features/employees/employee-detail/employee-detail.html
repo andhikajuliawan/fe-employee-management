@@ -1,0 +1,58 @@
+<section class="employee-detail">
+  @if (employee; as data) {
+    <header class="page-header">
+      <h2>Detail Karyawan</h2>
+      <p class="subtitle">{{ data.firstName }} {{ data.lastName }}</p>
+    </header>
+
+    <div class="detail-grid">
+      <div class="detail-item">
+        <span class="label">Username</span>
+        <span class="value">{{ data.username }}</span>
+      </div>
+
+      <div class="detail-item">
+        <span class="label">Nama Lengkap</span>
+        <span class="value">{{ data.firstName }} {{ data.lastName }}</span>
+      </div>
+
+      <div class="detail-item">
+        <span class="label">Email</span>
+        <span class="value">{{ data.email }}</span>
+      </div>
+
+      <div class="detail-item">
+        <span class="label">Tanggal Lahir</span>
+        <span class="value">{{ data.birthDate | date: 'longDate' }}</span>
+      </div>
+
+      <div class="detail-item">
+        <span class="label">Basic Salary</span>
+        <span class="value">{{
+          data.basicSalary | currency: 'IDR' : 'Rp. ' : '1.2-2'
+        }}</span>
+      </div>
+
+      <div class="detail-item">
+        <span class="label">Status</span>
+        <mat-chip-set>
+          <mat-chip [class.inactive]="data.status === 'Inactive'">{{ data.status }}</mat-chip>
+        </mat-chip-set>
+      </div>
+
+      <div class="detail-item">
+        <span class="label">Group</span>
+        <span class="value">{{ data.group }}</span>
+      </div>
+
+      <div class="detail-item full-width">
+        <span class="label">Description</span>
+        <span class="value">{{ data.description }}</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button mat-flat-button type="button" (click)="backToList()">Kembali</button>
+    </div>
+  }
+</section>
