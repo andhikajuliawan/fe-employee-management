@@ -8,6 +8,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { AuthService } from '../auth.service';
 import { SnackbarService } from '../../../shared/snackbar/snackbar.service';
+import { MatChip } from '@angular/material/chips';
 
 @Component({
   imports: [
@@ -17,6 +18,7 @@ import { SnackbarService } from '../../../shared/snackbar/snackbar.service';
     MatIconModule,
     MatInputModule,
     MatButtonModule,
+    MatChip,
   ],
   selector: 'app-login',
   styleUrl: './login.scss',
