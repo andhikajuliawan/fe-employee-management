@@ -1,0 +1,5 @@
+{
+  "buildCommand": "ng build",
+  "outputDirectory": "dist/fe-employee-management/browser",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}
