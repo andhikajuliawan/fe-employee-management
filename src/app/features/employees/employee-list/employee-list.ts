@@ -97,15 +97,16 @@ export class EmployeeList {
     this.dataSource.sort = this.sort;
     this.applyFilters();
 
-    const page = Number(this.initialQuery.get('page') ?? 0);
-    if (Number.isInteger(page) && page > 0) {
-      this.paginator.pageIndex = page;
-    }
-
     const size = Number(this.initialQuery.get('size') ?? 10);
     if (size > 0) {
       this.paginator.pageSize = size;
     }
+
+    const page = Number(this.initialQuery.get('page') ?? 1);
+    if (Number.isInteger(page) && page > 1) {
+      this.paginator.pageIndex = page - 1;
+    }
+    this.dataSource.paginator = this.paginator;
 
     const active = this.initialQuery.get('sort');
     const direction = this.initialQuery.get('direction') as 'asc' | 'desc';
@@ -141,7 +142,7 @@ export class EmployeeList {
         name: name || null,
         group: group || null,
         status: status || null,
-        page: this.paginator?.pageIndex || null,
+        page: this.paginator?.pageIndex ? this.paginator.pageIndex + 1 : null,
         size: paginator && paginator.pageSize !== 10 ? paginator.pageSize : null,
         sort: sort?.active || null,
         direction: sort?.direction || null,
